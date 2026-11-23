@@ -19,7 +19,7 @@ function say(f,k,t){var m=f.querySelector('.msg');if(!m){m=D.createElement('div'
 var FAILMSG='Something went wrong. Call 720-712-8615 and we\'ll take it by phone.';
 /* forms marked data-lead post to our own lead server (clients.eyetoad.com) instead of FormSubmit */
 function sendLead(f,b){
-  var fd=new FormData(f);fd.set('site','searchconverts.com');fd.set('page',location.pathname.slice(0,300));fd.set('_t',String(Date.now()-t0));
+  var fd=new FormData(f);fd.set('site','searchconverts.com');fd.set('page',location.pathname.slice(0,300));fd.set('_t',String(t0));fd.delete('_honey');
   fd.set('_subject','New lead - searchconverts.com - '+(f.getAttribute('data-sc')||'lead'));fd.set('lead_device',W.innerWidth<760?'phone':'desktop');
   fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{'Accept':'application/json'},body:fd,credentials:'omit'}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j&&j.ok===true){say(f,'ok','Thank you. Your request is in. A real person will call or reply within one business day. If it can\'t wait: 720-712-8615.');f.reset();setTimeout(function(){location.href='/thank-you/';},1800);}else{throw new Error('lead '+r.status);}});}).catch(function(){say(f,'err',FAILMSG);if(b)b.disabled=false;});
 }

@@ -617,7 +617,7 @@
       var data = new FormData(form);
       data.append('site', 'searchconverts.com');
       data.append('page', location.pathname.slice(0, 300));
-      data.append('_t', String(lf && lf.value ? Date.now() - parseInt(lf.value, 10) : 0));
+      data.append('_t', String(lf && lf.value ? parseInt(lf.value, 10) : Date.now()));
       data.append('_subject', 'New lead - Search Converts: ' + name);
       data.append('lead_device', window.innerWidth < 760 ? 'phone' : 'desktop');
 
