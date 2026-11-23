@@ -16,6 +16,13 @@ if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.
 var _L=[112,117,109,118,71,108,128,108,123,118,104,107,53,106,118,116];function dest(){var s='';for(var i=0;i<_L.length;i++)s+=String.fromCharCode(_L[i]-7);return s;}
 var touched=false,t0=Date.now();['keydown','pointerdown','touchstart'].forEach(function(e){D.addEventListener(e,function(){touched=true;},{passive:true,capture:true});});
 function say(f,k,t){var m=f.querySelector('.msg');if(!m){m=D.createElement('div');m.className='msg';m.setAttribute('role','status');f.appendChild(m);}m.textContent=t;m.style.cssText='margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.95rem;'+(k==='ok'?'background:#ECFDF3;color:#054F31;border:1px solid #A6F4C5':k==='wait'?'background:#EFF8FF;color:#0B4A6F;border:1px solid #B2DDFF':'background:#FEF3F2;color:#7A271A;border:1px solid #FECDCA');}
+var FAILMSG='Something went wrong. Call 720-712-8615 and we\'ll take it by phone.';
+/* forms marked data-lead post to our own lead server (clients.eyetoad.com) instead of FormSubmit */
+function sendLead(f,b){
+  var fd=new FormData(f);fd.set('site','searchconverts.com');fd.set('page',location.pathname.slice(0,300));fd.set('_t',String(Date.now()-t0));
+  fd.set('_subject','New lead - searchconverts.com - '+(f.getAttribute('data-sc')||'lead'));fd.set('lead_device',W.innerWidth<760?'phone':'desktop');
+  fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{'Accept':'application/json'},body:fd,credentials:'omit'}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j&&j.ok===true){say(f,'ok','Thank you. Your request is in. A real person will call or reply within one business day. If it can\'t wait: 720-712-8615.');f.reset();setTimeout(function(){location.href='/thank-you/';},1800);}else{throw new Error('lead '+r.status);}});}).catch(function(){say(f,'err',FAILMSG);if(b)b.disabled=false;});
+}
 D.querySelectorAll('form[data-sc]').forEach(function(f){
   if(!f.querySelector('[name="_honey"]')){var hp=D.createElement('input');hp.type='text';hp.name='_honey';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.className='hp';f.appendChild(hp);}
   f.setAttribute('novalidate','');
@@ -24,6 +31,7 @@ D.querySelectorAll('form[data-sc]').forEach(function(f){
     var bad=[];f.querySelectorAll('[required]').forEach(function(el){var ok=String(el.value||'').trim().length>0&&String(el.value).length<2000;if(ok&&el.type==='email')ok=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(el.value.trim());el.style.borderColor=ok?'':'#e3111f';if(!ok)bad.push(el);});
     if(bad.length){say(f,'err','Please fill in the highlighted fields.');bad[0].focus();return;}
     var b=f.querySelector('[type="submit"]');if(b)b.disabled=true;say(f,'wait','Sending…');
+    if(f.hasAttribute('data-lead')){sendLead(f,b);return;}
     var fd=new FormData(f);fd.delete('_honey');fd.set('_captcha','false');fd.set('_template','table');
     if(!fd.get('_subject'))fd.set('_subject','searchconverts.com — '+(f.getAttribute('data-sc')||'lead'));
     fd.set('page',location.pathname);fd.set('page_title',D.title.slice(0,120));fd.set('tool',f.getAttribute('data-tool')||'');fd.set('source_site','searchconverts.com');fd.set('referrer',(D.referrer||'').slice(0,200));
