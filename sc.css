@@ -2,7 +2,7 @@
 :root{--ink:#0b1220;--ink2:#1d2939;--tx:#101828;--tm:#475467;--tl:#98a2b3;--line:#e4e7ec;--paper:#ffffff;--off:#f6f8fc;--tint:#eef4ff;
 --red:#c2410c;--red2:#9a3412;--blue:#2563eb;--blue2:#1d4ed8;--sky:#38bdf8;--green:#16a34a;--lime:#84cc16;--yellow:#facc15;--orange:#f97316;--violet:#7c3aed;--pink:#ec4899;--teal:#14b8a6;
 --r:14px;--r2:22px;--sh:0 18px 48px -22px rgba(11,18,32,.28);--sh2:0 30px 80px -30px rgba(11,18,32,.35);--maxw:1200px;
---ff:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--fd:'Fraunces',Georgia,serif;--fh:'Caveat',cursive}
+--ff:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--fd:Inter Tight,Inter,system-ui,sans-serif;--fh:'Caveat',cursive}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;font-family:var(--ff);color:var(--tx);background:var(--paper);line-height:1.65;font-size:17px;overflow-x:hidden}
@@ -103,7 +103,7 @@ p{margin:0 0 1.1em}
 .band h2{color:#fff}.band p{color:#c7cee0;max-width:64ch}
 .close{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
 .yes,.no{display:block;text-align:center;padding:26px 20px;border-radius:18px;text-decoration:none;font:900 19px/1.2 var(--fd);border:2px solid transparent;transition:transform .2s}
-.yes{background:var(--red);color:#fff;box-shadow:0 16px 40px -12px rgba(227,17,31,.8)}.no{background:#fff;color:var(--ink);border-color:var(--line)}
+.yes{background:#c0400c;color:#fff;box-shadow:0 16px 40px -12px rgba(227,17,31,.8)}.no{background:#fff;color:var(--ink);border-color:var(--line)}
 .yes small,.no small{display:block;font:500 14px/1.4 var(--ff);margin-top:6px;opacity:.9}.yes:hover,.no:hover{transform:translateY(-3px)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.links a{font-size:14px;font-weight:700;color:var(--blue2);background:var(--tint);border-radius:20px;padding:6px 12px;text-decoration:none}
 .band .links a{background:rgba(255,255,255,.1);color:#fff}
