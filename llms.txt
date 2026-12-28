@@ -80,6 +80,8 @@ Every indexable page opens with a direct-answer capsule (the paragraph beginning
 - [Squarespace Web Designer](https://searchconverts.com/squarespace-web-designer/): A Squarespace web designer who keeps the beauty and adds the conversion: a first screen that sells, the phone number where a thumb reaches it, proof beside the offer, a short form 
 - [Website Redesign Services](https://searchconverts.com/website-redesign-services/): Website redesign that starts with a URL inventory and 301 redirect map, rewrites the money pages first, launches with call and form tracking, and watches leads for 90 days. Includes a redesign-or-fix checker.
 - [Conversion Tracking Setup Services](https://searchconverts.com/conversion-tracking-services/): Conversion tracking setup for forms, calls, bookings and sales in GA4, Google Ads and Meta. Tested, documented and built in accounts the client owns.
+- [ChatGPT Ads Management](https://searchconverts.com/chatgpt-ads-management/): ChatGPT ads management with tracking set up first, a matched landing page, an agreed test budget and written stop rules. Judged on leads, not clicks.
+- [Usability Testing Services](https://searchconverts.com/usability-testing-services/): Real people try to call, book or buy on your site; you get session clips and a ranked fix list.
 
 ### Industries
 - [Law Firm Marketing](https://searchconverts.com/law-firm-marketing/): Law firm marketing measured to signed cases rather than leads, with an intake economics calculator, a compliance checker for ad copy against ABA Model Rules 7.1 to 7.3, and honest 
@@ -157,6 +159,8 @@ Every indexable page opens with a direct-answer capsule (the paragraph beginning
 
 ### New in December 2026
 - [Conversion Tracking Setup Services](https://searchconverts.com/conversion-tracking-services/): Conversion tracking setup for forms, calls, bookings and sales in GA4, Google Ads and Meta. Tested, documented and built in accounts the client owns.
+- [ChatGPT Ads Management](https://searchconverts.com/chatgpt-ads-management/): ChatGPT ads management with tracking set up first, a matched landing page, an agreed test budget and written stop rules. Judged on leads, not clicks.
+- [Usability Testing Services](https://searchconverts.com/usability-testing-services/): Real people try to call, book or buy on your site; you get session clips and a ranked fix list.
 - [Google Ads in 2027: who picks your landing page?](https://searchconverts.com/blog/google-ads-2027-landing-page-control/): Dynamic Search Ads upgrade to AI Max in February 2027. Which pages Google can send clicks to, what to exclude, and a pre-February checklist.
 - [2027 browser privacy opt-outs: what your site owes](https://searchconverts.com/blog/browser-opt-out-signals-2027/): From January 1, 2027, California requires browsers to offer an opt-out signal. What is law now, what is only proposed, and how to test your site.
 - [Why Google Ads, GA4 and your CRM disagree](https://searchconverts.com/blog/google-ads-ga4-crm-mismatch/): Three systems count different things on different dates. Find the cause, pick the right number for each decision, and reconcile monthly with a worksheet.
