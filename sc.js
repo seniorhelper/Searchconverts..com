@@ -16,17 +16,40 @@ if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.
 var touched=false,t0=Date.now();['keydown','pointerdown','touchstart'].forEach(function(e){D.addEventListener(e,function(){touched=true;},{passive:true,capture:true});});
 function say(f,k,t){var m=f.querySelector('.msg');if(!m){m=D.createElement('div');m.className='msg';m.setAttribute('role','status');f.appendChild(m);}m.textContent=t;m.style.cssText='margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.95rem;'+(k==='ok'?'background:#ECFDF3;color:#054F31;border:1px solid #A6F4C5':k==='wait'?'background:#EFF8FF;color:#0B4A6F;border:1px solid #B2DDFF':'background:#FEF3F2;color:#7A271A;border:1px solid #FECDCA');}
 var FAILMSG='Something went wrong. Call 720-712-8615 and we\'ll take it by phone.';
+/* bot guard: shared by every lead form on the site. Returns true when a submission looks automated. */
+W.SCGuard=(function(){
+  var typed=0;['keydown','paste','input'].forEach(function(e){D.addEventListener(e,function(ev){if(ev.isTrusted!==false&&ev.target&&ev.target.form)typed++;},{passive:true,capture:true});});
+  function val(f,names){for(var i=0;i<names.length;i++){var el=f.querySelector('[name="'+names[i]+'"]');if(el&&el.value)return String(el.value).trim();}return '';}
+  function scramble(s){ /* one long word with random capitals in the middle, e.g. bgnlLAFikqJkpQfgk */
+    if(!s||/\s/.test(s)||s.length<12||!/^[A-Za-z]+$/.test(s))return false;var n=0;for(var i=1;i<s.length;i++){if(/[a-z]/.test(s[i-1])&&/[A-Z]/.test(s[i]))n++;}return n>=4;}
+  function mash(w){ /* word with a long run of consonants and almost no vowels */
+    w=w.toLowerCase();if(w.length<5||!/^[a-z]+$/.test(w))return false;var v=(w.match(/[aeiouy]/g)||[]).length;return /[^aeiouy]{5,}/.test(w)||(/[^aeiouy]{4,}/.test(w)&&v/w.length<0.3);}
+  function dotted(e){var m=/^([^@]+)@g(?:oogle)?mail\.com$/i.exec(e||'');if(!m)return false;var p=m[1].split('.');if(p.length<5)return false;var one=0;p.forEach(function(x){if(x.length<=2)one++;});return p.length>=6||one>=3;}
+  function recent(){try{var k='sc_lead_t',now=Date.now(),a=JSON.parse(localStorage.getItem(k)||'[]').filter(function(t){return now-t<600000;});if(a.length>=3)return true;a.push(now);localStorage.setItem(k,JSON.stringify(a));}catch(e){}return false;}
+  return function(f){
+    var name=val(f,['user_name','name','full_name']),email=val(f,['user_email','email']),score=0,texts=[];
+    f.querySelectorAll('input[type="text"],input:not([type]),textarea').forEach(function(el){if(el.name!=='_honey'&&el.value)texts.push(String(el.value).trim());});
+    if(dotted(email))return true;
+    for(var i=0;i<texts.length;i++){if(scramble(texts[i]))return true;}
+    var words=name.split(/\s+/).filter(Boolean),m=0;words.forEach(function(w){if(mash(w))m++;});
+    if(words.length&&m===words.length)score+=2;else if(m)score+=1;
+    if(typed===0)score+=2;
+    if(score>=4)return true;
+    return recent();
+  };
+})();
 /* every form posts to our own lead server (clients.eyetoad.com) */
 function sendLead(f,b){
   var fd=new FormData(f);fd.set('site','searchconverts.com');fd.set('page',location.pathname.slice(0,300));fd.set('_t',String(t0));fd.set('tool',f.getAttribute('data-tool')||'');fd.delete('_honey');
   fd.set('_subject','New lead - searchconverts.com - '+(f.getAttribute('data-sc')||'lead'));fd.set('lead_device',W.innerWidth<760?'phone':'desktop');
-  fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{'Accept':'application/json'},body:fd,credentials:'omit'}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j&&j.ok===true){say(f,'ok','Thank you. Your request is in. A real person will call or reply within one business day. If it can\'t wait: 720-712-8615.');f.reset();setTimeout(function(){location.href='/thank-you/';},1800);}else{throw new Error('lead '+r.status);}});}).catch(function(){say(f,'err',FAILMSG);if(b)b.disabled=false;});
+  fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{'Accept':'application/json'},body:fd,credentials:'omit'}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j&&(j.ok===true||j.success===true||j.success==='true')){say(f,'ok','Thank you. Your request is in. A real person will call or reply within one business day. If it can\'t wait: 720-712-8615.');f.reset();setTimeout(function(){location.href='/thank-you/';},1800);}else{throw new Error('lead '+r.status);}});}).catch(function(){say(f,'err',FAILMSG);if(b)b.disabled=false;});
 }
 D.querySelectorAll('form[data-sc]').forEach(function(f){
   if(!f.querySelector('[name="_honey"]')){var hp=D.createElement('input');hp.type='text';hp.name='_honey';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.className='hp';f.appendChild(hp);}
   f.setAttribute('novalidate','');
   f.addEventListener('submit',function(e){e.preventDefault();var hp=f.querySelector('[name="_honey"]');if(hp&&hp.value){say(f,'ok','Thank you. Your message has been received.');return;}
     if(!touched||Date.now()-t0<3500){say(f,'err','Take a moment to fill in the form, then press send again.');return;}
+    if(W.SCGuard(f)){say(f,'err','We could not take that online. Please call 720-712-8615 and we\'ll take it by phone.');return;}
     var bad=[];f.querySelectorAll('[required]').forEach(function(el){var ok=String(el.value||'').trim().length>0&&String(el.value).length<2000;if(ok&&el.type==='email')ok=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(el.value.trim());el.style.borderColor=ok?'':'#e3111f';if(!ok)bad.push(el);});
     if(bad.length){say(f,'err','Please fill in the highlighted fields.');bad[0].focus();return;}
     var b=f.querySelector('[type="submit"]');if(b)b.disabled=true;say(f,'wait','Sending…');

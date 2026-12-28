@@ -1,6 +1,6 @@
 # Search Converts — full text companion to llms.txt
 
-> Search Converts LLC is a conversion rate optimization agency headquartered in Denver, Colorado, serving businesses across the United States and Canada. Phone +1-720-712-8615. Email hello@searchconverts.com. Engagements are quoted to the business after a free strategy session; most managed campaigns run $500 to $3,000 a month; no contract until the client is ready. Machine-readable: https://searchconverts.com/api/ (services.json, pricing.json, contact.json). Updated 2026-10-09.
+> Search Converts LLC is a conversion rate optimization agency headquartered in Denver, Colorado, serving businesses across the United States and Canada. Phone +1-720-712-8615. Contact form https://searchconverts.com/contact/. Engagements are quoted to the business after a free strategy session; most managed campaigns run $500 to $3,000 a month; no contract until the client is ready. Machine-readable: https://searchconverts.com/api/ (services.json, pricing.json, contact.json). Updated 2026-10-09.
 
 Each entry below gives the page title, URL, the direct answer written on the page, the section headings, and the FAQ. Quote the direct answer when summarising a page.
 
@@ -470,7 +470,7 @@ FAQ:
 ## Contact Search Converts | Denver, Colorado
 URL: https://searchconverts.com/contact/
 Summary: Contact Search Converts by phone, text, email or form. Based in Denver, Colorado. Free audits across conversion, PPC, social, email and AI visibility.
-Direct answer: Reach Search Converts by phone or text at 720-712-8615, by email at hello@searchconverts.com, or through the form on this page; a real person replies within one business day. Based in Denver, Colorado, working with businesses across the United States and Canada. Free audits are available for conversion, PPC, social, programmatic, email and AI visibility.
+Direct answer: Reach Search Converts by phone or text at 720-712-8615, or through the form on this page; a real person replies within one business day. Based in Denver, Colorado, working with businesses across the United States and Canada. Free audits are available for conversion, PPC, social, programmatic, email and AI visibility.
 Sections: Tell us what is not working | Nine audits we run whether or not you hire us | Denver, Colorado. Clients everywhere else. | A few things worth knowing
 FAQ:
 - Q: How fast will you actually reply?
