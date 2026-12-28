@@ -79,6 +79,7 @@ Every indexable page opens with a direct-answer capsule (the paragraph beginning
 - [Wix Web Designer](https://searchconverts.com/wix-web-designer/): A Wix web designer who's honest about Wix: we fix the first screen, the offer, the proof and the phone path on your existing Wix site, tell you plainly what the platform can and ca
 - [Squarespace Web Designer](https://searchconverts.com/squarespace-web-designer/): A Squarespace web designer who keeps the beauty and adds the conversion: a first screen that sells, the phone number where a thumb reaches it, proof beside the offer, a short form 
 - [Website Redesign Services](https://searchconverts.com/website-redesign-services/): Website redesign that starts with a URL inventory and 301 redirect map, rewrites the money pages first, launches with call and form tracking, and watches leads for 90 days. Includes a redesign-or-fix checker.
+- [Conversion Tracking Setup Services](https://searchconverts.com/conversion-tracking-services/): Conversion tracking setup for forms, calls, bookings and sales in GA4, Google Ads and Meta. Tested, documented and built in accounts the client owns.
 
 ### Industries
 - [Law Firm Marketing](https://searchconverts.com/law-firm-marketing/): Law firm marketing measured to signed cases rather than leads, with an intake economics calculator, a compliance checker for ad copy against ABA Model Rules 7.1 to 7.3, and honest 
@@ -155,5 +156,12 @@ Every indexable page opens with a direct-answer capsule (the paragraph beginning
 - [Where ecommerce checkouts lose buyers](https://searchconverts.com/blog/ecommerce-checkout-leaks/): The fixable reasons carts are abandoned, with Baymard Institute data.
 
 ### New in December 2026
+- [Conversion Tracking Setup Services](https://searchconverts.com/conversion-tracking-services/): Conversion tracking setup for forms, calls, bookings and sales in GA4, Google Ads and Meta. Tested, documented and built in accounts the client owns.
+- [Google Ads in 2027: who picks your landing page?](https://searchconverts.com/blog/google-ads-2027-landing-page-control/): Dynamic Search Ads upgrade to AI Max in February 2027. Which pages Google can send clicks to, what to exclude, and a pre-February checklist.
+- [2027 browser privacy opt-outs: what your site owes](https://searchconverts.com/blog/browser-opt-out-signals-2027/): From January 1, 2027, California requires browsers to offer an opt-out signal. What is law now, what is only proposed, and how to test your site.
+- [Why Google Ads, GA4 and your CRM disagree](https://searchconverts.com/blog/google-ads-ga4-crm-mismatch/): Three systems count different things on different dates. Find the cause, pick the right number for each decision, and reconcile monthly with a worksheet.
+- [How to track AI traffic conversions in GA4](https://searchconverts.com/blog/track-ai-traffic-conversions-ga4/): What the AI Assistant channel counts, what lands in Direct, and how to set up key events for calls, forms and bookings.
+- [Google lead forms or a landing page? How to choose](https://searchconverts.com/blog/google-lead-forms-vs-landing-pages/): A decision table, SMS verification, qualifying questions, getting leads into your CRM, and a fair split test judged on qualified leads.
+- [Heatmaps and recordings: what to look for first](https://searchconverts.com/blog/how-to-read-heatmaps-session-recordings/): What to check first in Microsoft Clarity, what each signal usually means, and what to try next.
 - [Call-only ads are ending in 2027: keep your phone ringing](https://searchconverts.com/blog/google-ads-call-only-ads-ending/): Call-only ads stop getting impressions in February 2027. How to move to call assets, protect call tracking and fix the landing page before then.
 - [Should you put prices on your website?](https://searchconverts.com/blog/should-you-put-prices-on-your-website/): For most service businesses, yes, as ranges or starting prices with what changes them. Five ways to show pricing, a worksheet and how to test it.
